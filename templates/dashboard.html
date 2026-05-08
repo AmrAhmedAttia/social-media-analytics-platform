@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard">
+        <h1>Social Media Analytics Platform</h1>
+
+        <h2>Welcome, {{ username }}</h2>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('add_post') }}">Add Post</a>
+            <a href="{{ url_for('posts_list') }}">View Posts</a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Posts</h3>
+                <p>{{ total_posts }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Likes</h3>
+                <p>{{ total_likes }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Comments</h3>
+                <p>{{ total_comments }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Shares</h3>
+                <p>{{ total_shares }}</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

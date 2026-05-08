@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Posts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard">
+        <h1>Your Posts</h1>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('add_post') }}">Add Post</a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>Platform</th>
+                <th>Category</th>
+                <th>Content</th>
+                <th>Likes</th>
+                <th>Comments</th>
+                <th>Shares</th>
+                <th>Engagement</th>
+                <th>Action</th>
+            </tr>
+
+            {% for post in posts %}
+            <tr>
+                <td>{{ post.platform }}</td>
+                <td>{{ post.platform_category }}</td>
+                <td>{{ post.content }}</td>
+                <td>{{ post.likes }}</td>
+                <td>{{ post.comments }}</td>
+                <td>{{ post.shares }}</td>
+                <td>{{ post.likes + post.comments + post.shares }}</td>
+                <td>
+                    <a class="delete-btn" href="{{ url_for('delete_post', post_id=post.id) }}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if posts|length == 0 %}
+            <p class="empty-message">No posts added yet.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

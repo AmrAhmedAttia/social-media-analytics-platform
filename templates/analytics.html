@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard">
+        <h1>Post Analytics</h1>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('add_post') }}">Add Post</a>
+            <a href="{{ url_for('posts_list') }}">View Posts</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Engagement</h3>
+                <p>{{ total_engagement }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Engagement</h3>
+                <p>{{ average_engagement }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Best Engagement</h3>
+                <p>{{ best_engagement }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Best Platform</h3>
+                <p>{{ best_platform }}</p>
+            </div>
+        </div>
+
+        {% if best_post %}
+            <div class="analysis-box">
+                <h2>Best Post</h2>
+
+                <p><strong>Platform:</strong> {{ best_post.platform }}</p>
+                <p><strong>Content:</strong> {{ best_post.content }}</p>
+                <p><strong>Likes:</strong> {{ best_post.likes }}</p>
+                <p><strong>Comments:</strong> {{ best_post.comments }}</p>
+                <p><strong>Shares:</strong> {{ best_post.shares }}</p>
+                <p><strong>Engagement:</strong> {{ best_engagement }}</p>
+            </div>
+        {% else %}
+            <p class="empty-message">No posts available for analytics.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>
